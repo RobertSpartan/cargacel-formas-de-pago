@@ -7,7 +7,7 @@
 El cliente puede pagar de dos formas:
 
 1. **Pago por número:** el cliente paga desde la app de su banco (DiMo) al número celular de la gasolinera, con una referencia de la bomba.
-2. **Pago con TAG:** un **TAG físico tipo llavero**, como los tokens que daban los bancos, ligado al celular del cliente. El despachador lo lee con su celular. Hasta **$300** se cobra sin pedir nada; arriba de $300 se pide un **PIN que llega por SMS**. Después de cada cobro, aprobado o rechazado, el cliente recibe un **SMS con los datos**.
+2. **Pago con TAG:** un **TAG físico en formato llavero** con chip NFC (ISO/IEC 14443), ligado al celular del cliente. El despachador lo lee con su celular. Hasta **$300** se cobra sin pedir nada; arriba de $300 se pide un **PIN que llega por SMS**. Después de cada cobro, aprobado o rechazado, el cliente recibe un **SMS con los datos**.
 
 | | Pago por número | Pago con TAG |
 |---|---|---|
@@ -49,7 +49,7 @@ sequenceDiagram
 
 ### Qué es
 
-Un **llavero con chip NFC**, como los tokens físicos que daban los bancos. Lo trae la persona, **no va pegado al vehículo**: un sticker en el parabrisas se queda en el coche y cualquiera que lo maneje (o al que se lo presten) puede cargar con él. El llavero se liga al **celular de su dueño**, y cada cobro le avisa por SMS.
+Un dispositivo físico en **formato llavero** con chip NFC de proximidad (ISO/IEC 14443, lectura a pocos centímetros). Lo trae la persona, **no va pegado al vehículo**: un sticker en el parabrisas se queda en el coche y cualquiera que lo maneje (o al que se lo presten) puede cargar con él. El llavero se liga al **celular de su dueño**, y cada cobro le avisa por SMS.
 
 - Identificador único por TAG (`tagUid`) y número corto impreso al reverso (ej. `•• 7Q2K`) para soporte.
 - En producción: chip con **firma distinta en cada lectura** (por ejemplo, NTAG 424 DNA), para que copiarlo no sirva.
