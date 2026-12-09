@@ -1,4 +1,4 @@
-# 7. Formas de pago del cliente: por número y con TAG
+# 8. Formas de pago del cliente: por número y con TAG
 
 > Complementa los docs [02 (PRD)](02-prd-mvp.md) y [03 (arquitectura)](03-arquitectura.md). Mismo principio: **el dinero nunca pasa por CargaCel**; todo llega directo a la cuenta de la estación.
 
@@ -13,12 +13,12 @@ El cliente puede pagar de dos formas:
 |---|---|---|
 | Quién inicia | El cliente, desde la app de su banco | El despachador, acercando su celular al TAG |
 | Qué hace el cliente | Teclea número de la gasolinera, monto y referencia (o escanea un QR) | Hasta $300: nada. Más de $300: dicta el PIN que le llegó por SMS |
-| Riel | Transferencia DiMo/SPEI al número de la estación | Cargo autorizado una sola vez al dar de alta el TAG (ver 7.2 "Cómo se cobra") |
+| Riel | Transferencia DiMo/SPEI al número de la estación | Cargo autorizado una sola vez al dar de alta el TAG (ver 8.2 "Cómo se cobra") |
 | Conciliación | Referencia corta de la bomba en el concepto (ej. `B4-7Q2K`) | El cobro nace ligado a la bomba |
 | Alta previa | No | Sí, una vez |
 | Aviso al cliente | El comprobante de su banco | SMS después de cada cobro aprobado o rechazado |
 
-## 7.1 Pago por número
+## 8.1 Pago por número
 
 ### Flujo
 
@@ -45,7 +45,7 @@ sequenceDiagram
 - La API empata el depósito por **referencia + monto**. Si el monto no coincide, el cobro queda en `REVISION` y el gerente lo resuelve en el portal.
 - El cliente ve el nombre del titular antes de confirmar (lo muestra DiMo), así confirma que paga a la gasolinera correcta.
 
-## 7.2 Pago con TAG
+## 8.2 Pago con TAG
 
 ### Qué es
 
@@ -139,7 +139,7 @@ Es el mismo llavero, asignado a un **chofer** de la empresa en lugar de a un cli
 - Chip con firma dinámica en producción para que no se pueda copiar.
 - El PIN nunca se guarda en claro: solo su hash, y caduca a los 3 minutos.
 
-## 7.3 API
+## 8.3 API
 
 Se suman a la API v1 del doc 03.
 
@@ -155,7 +155,7 @@ Se suman a la API v1 del doc 03.
 | POST | `/v1/cobros-tag/{id}/pin/reenviar` | Reenvía el PIN (máximo 1 vez) | → `{ expiraEn }` |
 | POST | `/v1/webhooks/sms` | SMS entrante del cliente (ej. BLOQUEAR) | `{ de, texto }` → `200` |
 
-## 7.4 Estados del cobro
+## 8.4 Estados del cobro
 
 ```mermaid
 stateDiagram-v2
@@ -179,7 +179,7 @@ stateDiagram-v2
 
 Cada paso a `AUTORIZADO` o `RECHAZADO` de un cobro con TAG dispara el SMS de aviso.
 
-## 7.5 Cambios al modelo de datos (doc 03)
+## 8.5 Cambios al modelo de datos (doc 03)
 
 | Tabla | Cambio |
 |---|---|
@@ -188,9 +188,9 @@ Cada paso a `AUTORIZADO` o `RECHAZADO` de un cobro con TAG dispara el SMS de avi
 | `tag` (nueva) | id, tag_uid, numero_impreso, tipo (`personal` \| `flotilla`), celular_hash, celular_ultimos4, limite_sin_pin (default 300.00), autorizacion_cargo_id, estado (`activo` \| `bloqueado` \| `baja`), empresa_id, chofer_id, creado_en |
 | `pin_cobro` (nueva) | cobro_id, pin_hash, expira_en, intentos, reenviado (bool) |
 
-## 7.6 Decisiones abiertas
+## 8.6 Decisiones abiertas
 
-- [ ] **Riel del pago con TAG:** tarjeta tokenizada o domiciliación (ver 7.2 "Cómo se cobra"). Define el proveedor, la comisión y quién asume el riesgo de un cargo fallido.
+- [ ] **Riel del pago con TAG:** tarjeta tokenizada o domiciliación (ver 8.2 "Cómo se cobra"). Define el proveedor, la comisión y quién asume el riesgo de un cargo fallido.
 - [ ] **Límite diario sin PIN:** se recomienda, además de los $300 por transacción, un tope diario sin PIN (por ejemplo, 3 cobros o $600 al día) para que un llavero perdido no se use muchas veces antes del bloqueo.
 - [ ] **Quién entrega el llavero:** la estación en la bomba, o se pide en línea.
 - [ ] **Pago por número:** los docs 02 y 03 proponen que el despachador teclee el celular del cliente y le llegue una solicitud CoDi. ¿Se mantiene como respaldo?
